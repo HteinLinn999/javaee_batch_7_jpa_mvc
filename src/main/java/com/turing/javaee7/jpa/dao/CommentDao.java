@@ -1,0 +1,23 @@
+package com.turing.javaee7.jpa.dao;
+
+import java.util.List;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
+import org.springframework.data.jpa.repository.Query;
+
+import com.turing.javaee7.jpa.dto.MovieIdAndCommentCountRecord;
+import com.turing.javaee7.jpa.model.entity.Comment;
+
+//import org.springframework.stereotype.Repository;
+
+//@Repository
+public interface CommentDao extends JpaRepository<Comment, Long>,JpaSpecificationExecutor<Comment> {
+
+	@Query("SELECT cm.movie.id,COUNT(*) FROM Comment cm GROUP BY cm.movie.id")
+	List<MovieIdAndCommentCountRecord>  getNoOfCommentsByMovieId(); 
+
+	@Query("SELECT cm.movie.id,COUNT(*) FROM Comment cm GROUP BY cm.movie HAVING  COUNT(*)>=?1")
+	List<MovieIdAndCommentCountRecord>  getMovieWhichCommentIsGreaterThan(int count); 
+
+}
