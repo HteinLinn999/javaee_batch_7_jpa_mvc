@@ -34,12 +34,12 @@ public class Movie extends BaseEntity {
 	@OneToOne(optional = false, 
 			//mappedBy = "movie", 
 			cascade = CascadeType.ALL, 
-			fetch = FetchType.LAZY)
-	@JoinColumn(name = "movie_details_id") // New foreign key in Movie table
+			fetch = FetchType.EAGER)
+	@JoinColumn(name = "movie_details_id")
 	private MovieDetails movieDetails;
 	
 	@OneToMany(cascade = CascadeType.ALL,
-				fetch = FetchType.LAZY,
+				fetch = FetchType.EAGER,
 				orphanRemoval=true,
 				mappedBy = "movie")
 	List<Comment> comments =new ArrayList<>();
@@ -59,19 +59,20 @@ public class Movie extends BaseEntity {
 	private Set<Actor> actors=new HashSet<>();
 	
 	
-	@ManyToMany(fetch=FetchType.LAZY,
+	@ManyToMany(
+			fetch=FetchType.LAZY,
 			cascade= {
 					CascadeType.MERGE,
 					CascadeType.PERSIST
-			})
+			}
+			)
 	@JoinTable(name="director_in_movie",
-				joinColumns= { @JoinColumn(name="movie_id")},
-				inverseJoinColumns = {
-						@JoinColumn(name="director_id")
-				}						
-				)
+			joinColumns = { @JoinColumn(name = "movie_id") },
+            inverseJoinColumns = { @JoinColumn(name = "director_id") })
 	private Set<Director> directors=new HashSet<>();
-		
+	
+	
+	
 	@Override
 	public String toString() {
 		return "Movie [title=" + title + ", year=" + year + ", genre=" + genre + "]";

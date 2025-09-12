@@ -3,6 +3,7 @@ package com.turing.javaee7.jpa.controller.rest.advice;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
 import com.turing.javaee7.jpa.controller.rest.common.ApiErrorResponse;
 import com.turing.javaee7.jpa.controller.rest.common.ErrorCode;
@@ -29,8 +30,10 @@ public class ApiExceptionHandlerAdvice {
 		log.error("Not Found Exception: {}", nfe.getMessage());
 	
 		String error= nfe.getMessage();
-		ApiErrorResponse apiError = new ApiErrorResponse(HttpStatus.NOT_FOUND, 
-				ErrorCode.INVALID_BOOK_ID.name(), nfe.getMessage(), error);
+		
+		ApiErrorResponse apiError = 
+	  		      new ApiErrorResponse(HttpStatus.NOT_FOUND, 
+	  		    		  				ErrorCode.NOT_FOUND.toString(), nfe.getLocalizedMessage(), error);
 		
 		return new ResponseEntity<Object>(
 				apiError,new HttpHeaders(), apiError.getStatus());
@@ -45,7 +48,7 @@ public class ApiExceptionHandlerAdvice {
 		log.info("Bean Validation Error: {}");
 		
 		List<String> errorMessage = new ArrayList<>();
-		//var is ObjectError
+		
 		for (ObjectError objectError : be.getErrors()) {
 			errorMessage.add(objectError.getDefaultMessage());
 		}
@@ -53,8 +56,24 @@ public class ApiExceptionHandlerAdvice {
 		
 		ApiErrorResponse apiError = new ApiErrorResponse(HttpStatus.BAD_REQUEST, 
 				ErrorCode.BEAN_VALIDATION_ERROR.toString(), 
-				be.getMessage(), 
+				be.getLocalizedMessage(), 
 				errorMessage);
+		
+		return new ResponseEntity<Object>(
+				apiError,new HttpHeaders(), apiError.getStatus());
+	}
+
+	@ResponseStatus(HttpStatus.BAD_REQUEST)//400
+	@ExceptionHandler(MethodArgumentTypeMismatchException.class)
+	public ResponseEntity<Object> handleInvalidMethodArgument(MethodArgumentTypeMismatchException   be) {
+		log.error("MethodArgumentTypeMismatchException   Exception: {}", be.getMessage());
+		
+		log.info("MethodArgumentTypeMismatchException  ");
+		
+		ApiErrorResponse apiError = new ApiErrorResponse(HttpStatus.BAD_REQUEST, 
+				ErrorCode.BEAN_VALIDATION_ERROR.toString(), 
+				be.getLocalizedMessage(), 
+				be.getLocalizedMessage());
 		
 		return new ResponseEntity<Object>(
 				apiError,new HttpHeaders(), apiError.getStatus());

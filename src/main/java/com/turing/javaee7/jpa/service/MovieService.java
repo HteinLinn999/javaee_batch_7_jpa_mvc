@@ -8,4 +8,6 @@ import com.turing.javaee7.jpa.dto.MovieDTO;
 public interface MovieService {
 	 public List<MovieDTO> getAllMovies(); 
 	 public MovieDTO getMovieById(Long movieId)throws NotFoundException;
+	 public MovieDTO saveMovie(MovieDTO movieDto);
+	 public MovieDTO updateMovie( MovieDTO movieDto)throws NotFoundException;
 }

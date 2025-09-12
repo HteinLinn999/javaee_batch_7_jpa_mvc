@@ -20,14 +20,14 @@ public class MovieDetails extends BaseEntity {
 	@Column
 	private String  description;
 
-	/*
+	
 	@JsonIgnore
 	@ToString.Exclude
 	@OneToOne(fetch=FetchType.LAZY,
 			cascade = CascadeType.ALL)
 	@JoinColumn(name="movie_id")
 	private Movie movie;
-	 */
+	 
 
 	@Override
 	public String toString() {
