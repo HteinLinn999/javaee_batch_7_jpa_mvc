@@ -34,12 +34,12 @@ public class Movie extends BaseEntity {
 	@OneToOne(optional = false, 
 			//mappedBy = "movie", 
 			cascade = CascadeType.ALL, 
-			fetch = FetchType.EAGER)
+			fetch = FetchType.LAZY)
 	@JoinColumn(name = "movie_details_id")
 	private MovieDetails movieDetails;
 	
 	@OneToMany(cascade = CascadeType.ALL,
-				fetch = FetchType.EAGER,
+				fetch = FetchType.LAZY,
 				orphanRemoval=true,
 				mappedBy = "movie")
 	List<Comment> comments =new ArrayList<>();

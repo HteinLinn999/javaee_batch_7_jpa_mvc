@@ -11,6 +11,7 @@ import com.turing.javaee7.jpa.controller.rest.exception.NotFoundException;
 import com.turing.javaee7.jpa.dao.MovieRepository;
 import com.turing.javaee7.jpa.dto.MovieDTO;
 import com.turing.javaee7.jpa.model.entity.Movie;
+import com.turing.javaee7.jpa.model.entity.MovieDetails;
 import com.turing.javaee7.jpa.service.MovieService;
 
 import jakarta.transaction.Transactional;
@@ -53,6 +54,7 @@ public class MovieServiceImpl implements MovieService {
 
  
 	@Override
+	@Transactional
 	public MovieDTO saveMovie(MovieDTO movieDto) {
 		
 		Movie movie=  this.mapper.map(movieDto,Movie.class);
@@ -63,6 +65,7 @@ public class MovieServiceImpl implements MovieService {
 	}
 
 
+/*	
 	@Override
 	public MovieDTO updateMovie( MovieDTO movieDto) throws NotFoundException {
 		
@@ -84,5 +87,30 @@ public class MovieServiceImpl implements MovieService {
 			throw new NotFoundException("Movie ID "+movieDto.getId()+" Not found");
 		}
 	}
+*/
+	
+	@Override
+	@Transactional
+	public MovieDTO updateMovie(MovieDTO movieDto) throws NotFoundException {
+		Optional<Movie> movieResult = this.movieRepository.findById(movieDto.getId());
+		if(movieResult.isPresent())
+		{
+			Movie movie = movieResult.get();
+			movie.setGenre(movieDto.getGenre());
+			movie.setTitle(movieDto.getTitle());
+			movie.setYear(movieDto.getYear());
+			
+			this.movieRepository.save(movie);
+			MovieDetails movieDetails = movie.getMovieDetails();
+			
+			movieDetails.setDescription(movieDto.getMovieDetails().getDescription());
+
+			return mapper.map(movie, MovieDTO.class);
+		}
+		else
+		{
+			throw new NotFoundException("Movie ID "+movieDto.getId()+" Not found");
+		}
 		
+	}	
 }
