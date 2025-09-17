@@ -2,11 +2,11 @@ package com.turing.javaee7.jpa.controller.rest.api;
 
 import java.util.List;
 
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 import com.turing.javaee7.jpa.controller.rest.common.ApiSuccessResponse;
@@ -41,7 +41,8 @@ public interface MovieApi {
 			@ApiResponse(responseCode = "404", description = "Movie not found", 
 				content = @Content) })
 	@GetMapping(value = "/{movieId}")
-	ResponseEntity<ApiSuccessResponse<MovieDTO>> getMovieById(@PathVariable Long movieId) throws NotFoundException ;
+	ResponseEntity<ApiSuccessResponse<MovieDTO>> getMovieById(@PathVariable Long movieId) 
+			throws NotFoundException ;
 
 	
 	@PostMapping
@@ -55,6 +56,8 @@ public interface MovieApi {
 			BindingResult result)
 			throws NotFoundException, BeanValidationException;	
 
+	@DeleteMapping(value = "/{movieId}")
+	ResponseEntity<ApiSuccessResponse<MovieDTO>> deleteMovieById(@PathVariable Long movieId) throws NotFoundException ;
 	
 }
 	

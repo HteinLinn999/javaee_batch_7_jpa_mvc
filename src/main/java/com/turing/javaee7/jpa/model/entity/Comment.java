@@ -1,6 +1,5 @@
 package com.turing.javaee7.jpa.model.entity;
 
-import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -17,9 +16,7 @@ public class Comment extends BaseEntity{
 	@Column
 	String comment;
 	
-	@ManyToOne(fetch=FetchType.LAZY ,
-			
-			cascade=CascadeType.ALL)
+	@ManyToOne(fetch=FetchType.LAZY)
 	@JoinColumn(name="movie_id")
 	private Movie movie;
 	

@@ -27,14 +27,9 @@ public class Director extends Human {
 			},
 			mappedBy="directors")
 	private Set<Movie> movies=new HashSet<>();
-	
-
 
 	@Override
 	public String toString() {
-		return "Actor [firstName=" + firstName + ", lastName=" + lastName + ", fullName=" + fullName + ", birthday="
-				+ birthday + ", gender=" + gender + ", age=" + age + ", id=" + id + ", createdAt=" + createdAt
-				+ ", updatedAt=" + updatedAt + ", toString()=" + super.toString() + "]";
+		return "Director [movies=" + movies + "]";
 	}
-
-}
+	}

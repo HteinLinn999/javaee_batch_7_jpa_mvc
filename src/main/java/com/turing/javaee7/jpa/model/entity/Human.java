@@ -8,18 +8,14 @@ import jakarta.persistence.Column;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import jakarta.persistence.MappedSuperclass;
-
 import lombok.Getter;
 import lombok.Setter;
 
-
-@Setter
 @Getter
+@Setter
 @MappedSuperclass
-public class Human extends BaseEntity{
+public class Human extends BaseEntity {
 
-	//Name name;
-	
 	@Column
 	// @ColumnTransformer(read="UPPER(first_name)")
 	String firstName;
@@ -27,7 +23,7 @@ public class Human extends BaseEntity{
 	@Column
 	String lastName;
 
-	// @Transient
+	// @Transientှ
 	@Formula(value = "CONCAT(first_name,\" \",last_name)")
 	String fullName;
 
@@ -46,8 +42,5 @@ public class Human extends BaseEntity{
 		return "Human [firstName=" + firstName + ", lastName=" + lastName + ", fullName=" + fullName + ", birthday="
 				+ birthday + ", gender=" + gender + ", age=" + age + "]";
 	}
-
-	
-
 	
 }

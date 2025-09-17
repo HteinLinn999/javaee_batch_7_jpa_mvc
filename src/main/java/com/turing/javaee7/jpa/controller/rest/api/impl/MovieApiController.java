@@ -78,4 +78,12 @@ public class MovieApiController implements MovieApi {
 	    MovieDTO updatedMovie = this.movieService.updateMovie(movieDto);
 	    return apiUtil.buildSuccessResponse(HttpStatus.OK, SuccessCode.SUCCESS.toString(), "Updated movie ", updatedMovie);
 	}
+
+	@Override
+	public ResponseEntity<ApiSuccessResponse<MovieDTO>> deleteMovieById(Long movieId) throws NotFoundException {
+		
+		MovieDTO deletedMovie = this.movieService.deleteMovie(movieId);
+		return apiUtil.buildSuccessResponse(HttpStatus.OK, SuccessCode.SUCCESS.toString(), "Deleted movie ",
+				deletedMovie);
+	}
 }

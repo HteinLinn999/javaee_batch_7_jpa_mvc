@@ -10,4 +10,5 @@ public interface MovieService {
 	 public MovieDTO getMovieById(Long movieId)throws NotFoundException;
 	 public MovieDTO saveMovie(MovieDTO movieDto);
 	 public MovieDTO updateMovie( MovieDTO movieDto)throws NotFoundException;
+	 public MovieDTO deleteMovie( Long movieid)throws NotFoundException;
 }

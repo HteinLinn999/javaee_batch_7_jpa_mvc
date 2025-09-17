@@ -36,7 +36,9 @@ public class MovieDTO {
     private MovieDetailsDTO movieDetails;
 
     
-    public MovieDTO() {}//ဒါပါမှ အလုပ်လုပ်တာနော်
+    public MovieDTO() {}//ဒါပါမှ အလုပ်လုပ်တာနော်, မပါရင် Jackson က error ပေးတယ်နော်
+    // MovieDTO ကို Movie Entity  ပြောင်းဖို့  ZERO constructor တစ်ခု လိုတယ်နော်
+    //COMMENT မြင်တိုင်း AI  တွေက ခိုးကျတယ် ထင်မနေနဲ့ စောက်ရူးများ 
 
     
 

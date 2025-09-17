@@ -32,10 +32,12 @@ public class Movie extends BaseEntity {
 	private String genre;
 
 	@OneToOne(optional = false, 
-			//mappedBy = "movie", 
-			cascade = CascadeType.ALL, 
-			fetch = FetchType.LAZY)
-	@JoinColumn(name = "movie_details_id")
+			mappedBy = "movie", 
+			cascade = CascadeType.ALL, 	
+			fetch = FetchType.LAZY
+			//orphanRemoval = true
+			)
+	//@JoinColumn(name = "movie_details_id")
 	private MovieDetails movieDetails;
 	
 	@OneToMany(cascade = CascadeType.ALL,
