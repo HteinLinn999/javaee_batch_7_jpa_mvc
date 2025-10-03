@@ -27,5 +27,5 @@ public class HumanDTO{
 	
 	@NotBlank(message = "{required.human.gender}")
 	String gender;
-	
+		
 }

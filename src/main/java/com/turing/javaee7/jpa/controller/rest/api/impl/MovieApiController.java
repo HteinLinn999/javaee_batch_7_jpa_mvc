@@ -15,6 +15,7 @@ import com.turing.javaee7.jpa.controller.rest.common.ApiSuccessResponse;
 import com.turing.javaee7.jpa.controller.rest.common.SuccessCode;
 import com.turing.javaee7.jpa.controller.rest.exception.BeanValidationException;
 import com.turing.javaee7.jpa.controller.rest.exception.NotFoundException;
+import com.turing.javaee7.jpa.dto.ActorDTO;
 import com.turing.javaee7.jpa.dto.MovieDTO;
 import com.turing.javaee7.jpa.service.MovieService;
 
@@ -85,5 +86,24 @@ public class MovieApiController implements MovieApi {
 		MovieDTO deletedMovie = this.movieService.deleteMovie(movieId);
 		return apiUtil.buildSuccessResponse(HttpStatus.OK, SuccessCode.SUCCESS.toString(), "Deleted movie ",
 				deletedMovie);
+	}
+
+	@Override
+	public ResponseEntity<ApiSuccessResponse<List<ActorDTO>>> getActorsInMovie(Long movieId) throws NotFoundException {
+
+		List<ActorDTO> actors = this.movieService.getActorsInMovie(movieId);
+
+		return apiUtil.buildSuccessResponse(HttpStatus.OK, SuccessCode.SUCCESS.toString(), "Get Actors in Movie ",
+				actors);
+	}
+
+	@Override
+	public ResponseEntity<ApiSuccessResponse<ActorDTO>> assignActorToMovie(Long movieId, Long actorId)
+			throws NotFoundException {
+		ActorDTO actorDto = this.movieService.assignActorToMovie(movieId, actorId);
+
+		return apiUtil.buildSuccessResponse(HttpStatus.OK, SuccessCode.SUCCESS.toString(), "Assigned Actor to Movie ",
+				actorDto);
+
 	}
 }

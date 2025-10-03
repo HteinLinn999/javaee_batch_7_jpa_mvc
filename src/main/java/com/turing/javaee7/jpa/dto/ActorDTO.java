@@ -7,5 +7,10 @@ import lombok.Setter;
 @Setter
 public class ActorDTO extends HumanDTO {
 
-	
+	@Override
+	public String toString() {
+		return "ActorDTO [id=" + id + ", firstName=" + firstName + ", lastName=" + lastName + ", birthday=" + birthday
+				+ ", gender=" + gender + "]";
+	}
+
 }

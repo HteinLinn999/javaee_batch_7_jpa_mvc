@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import com.turing.javaee7.jpa.controller.rest.common.ApiSuccessResponse;
 import com.turing.javaee7.jpa.controller.rest.exception.BeanValidationException;
 import com.turing.javaee7.jpa.controller.rest.exception.NotFoundException;
+import com.turing.javaee7.jpa.dto.ActorDTO;
 import com.turing.javaee7.jpa.dto.MovieDTO;
 
 import io.swagger.v3.oas.annotations.Operation;
@@ -32,34 +33,31 @@ public interface MovieApi {
 	ResponseEntity<ApiSuccessResponse<List<MovieDTO>>> getAllMovies();
 
 	@Operation(summary = "Get a movie by its id")
-	@ApiResponses(value = { 
-			@ApiResponse(responseCode = "200", description = "Found the movie", 
-				content = { @Content(mediaType = "application/json", 
-				schema = @Schema(implementation = MovieDTO.class)) }),
-			@ApiResponse(responseCode = "400", description = "Invalid id supplied", 
-				content = @Content), 
-			@ApiResponse(responseCode = "404", description = "Movie not found", 
-				content = @Content) })
+	@ApiResponses(value = {
+			@ApiResponse(responseCode = "200", description = "Found the movie", content = {
+					@Content(mediaType = "application/json", schema = @Schema(implementation = MovieDTO.class)) }),
+			@ApiResponse(responseCode = "400", description = "Invalid id supplied", content = @Content),
+			@ApiResponse(responseCode = "404", description = "Movie not found", content = @Content) })
 	@GetMapping(value = "/{movieId}")
-	ResponseEntity<ApiSuccessResponse<MovieDTO>> getMovieById(@PathVariable Long movieId) 
-			throws NotFoundException ;
+	ResponseEntity<ApiSuccessResponse<MovieDTO>> getMovieById(@PathVariable Long movieId) throws NotFoundException;
 
-	
 	@PostMapping
-	ResponseEntity<ApiSuccessResponse<MovieDTO>> createMovie(@Valid @RequestBody MovieDTO movieDTO , BindingResult result)throws BeanValidationException;
+	ResponseEntity<ApiSuccessResponse<MovieDTO>> createMovie(@Valid @RequestBody MovieDTO movieDTO,
+			BindingResult result) throws BeanValidationException;
 
-	
 	@PatchMapping(value = "/{movieId}")
-	ResponseEntity<ApiSuccessResponse<MovieDTO>> updateMovie(
-			@PathVariable Long movieId,
-			@Valid @RequestBody MovieDTO movieDTO, 
-			BindingResult result)
-			throws NotFoundException, BeanValidationException;	
+	ResponseEntity<ApiSuccessResponse<MovieDTO>> updateMovie(@PathVariable Long movieId,
+			@Valid @RequestBody MovieDTO movieDTO, BindingResult result)
+			throws NotFoundException, BeanValidationException;
 
 	@DeleteMapping(value = "/{movieId}")
-	ResponseEntity<ApiSuccessResponse<MovieDTO>> deleteMovieById(@PathVariable Long movieId) throws NotFoundException ;
-	
+	ResponseEntity<ApiSuccessResponse<MovieDTO>> deleteMovieById(@PathVariable Long movieId) throws NotFoundException;
+
+	@GetMapping(value = "/{movieId}/actors")
+	ResponseEntity<ApiSuccessResponse<List<ActorDTO>>> getActorsInMovie(@PathVariable Long movieId)
+			throws NotFoundException;
+
+	@PostMapping(value = "/{movieId}/assignment/actors/{actorId}")
+	ResponseEntity<ApiSuccessResponse<ActorDTO>> assignActorToMovie(@PathVariable Long movieId,
+			@PathVariable Long actorId) throws NotFoundException;
 }
-	
-
-

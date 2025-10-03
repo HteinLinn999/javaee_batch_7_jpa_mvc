@@ -1,6 +1,6 @@
 	package com.turing.javaee7.jpa.controller.rest.exception;
 
-public class NotFoundException extends Exception{
+public class NotFoundException extends RuntimeException{
 
 	public NotFoundException(String message) {
 		super(message);

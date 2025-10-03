@@ -1,4 +1,4 @@
-package com.turing.javaee7.jpa.common;
+	package com.turing.javaee7.jpa.common;
 
 import java.util.List;
 import java.util.stream.Collectors;
