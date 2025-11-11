@@ -1,0 +1,1210 @@
+{
+	"info": {
+		"_postman_id": "01f1069a-a949-48d1-a2e4-273dec8dd402",
+		"name": "JavaEE_7Batch",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "32177347"
+	},
+	"item": [
+		{
+			"name": "books",
+			"item": [
+				{
+					"name": "GetAllBooks",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{url}}/api/books",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"api",
+								"books"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "GetAllBooks",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{url}}/api/books",
+									"host": [
+										"{{url}}"
+									],
+									"path": [
+										"api",
+										"books"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Transfer-Encoding",
+									"value": "chunked"
+								},
+								{
+									"key": "Date",
+									"value": "Fri, 04 Jul 2025 09:50:56 GMT"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=60"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"status\": \"OK\",\n    \"code\": \"SUCCESS\",\n    \"message\": \"Successfully fetch all books\",\n    \"data\": [\n        {\n            \"id\": 1,\n            \"title\": \"Title 1\",\n            \"author\": \"Author 1 Updated 1\",\n            \"description\": \"Description 1\",\n            \"price\": 100\n        },\n        {\n            \"id\": 2,\n            \"title\": \"Title 2\",\n            \"author\": \"Author 2\",\n            \"description\": \"Description 2\",\n            \"price\": 444\n        },\n        {\n            \"id\": 3,\n            \"title\": \"Title 3\",\n            \"author\": \"Author 3\",\n            \"description\": \"Description 3\",\n            \"price\": 433\n        }\n    ]\n}"
+						}
+					]
+				},
+				{
+					"name": "GetBookById",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{url}}/api/books/4",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"api",
+								"books",
+								"4"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "DeleteBookById",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{url}}/api/books/7",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"api",
+								"books",
+								"7"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "UpdateBookById",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"author\":\"Updated\",\r\n    \"title\":\"Updated\",\r\n    \"description\" :\"updated\",\r\n    \"price\":555\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/api/books/5",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"api",
+								"books",
+								"5"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "CreateBook",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"author\":\"author5\",\r\n    \"title\":\"Title 5\",\r\n    \"description\" :\"Description test\",\r\n    \"price\":444\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/api/books",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"api",
+								"books"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "error",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"author\":\"ww\",\r\n    \"title\":\"\",\r\n    \"description\" :\"Description test\",\r\n    \"price\":444\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{url}}/api/books",
+									"host": [
+										"{{url}}"
+									],
+									"path": [
+										"api",
+										"books"
+									]
+								}
+							},
+							"status": "Bad Request",
+							"code": 400,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Transfer-Encoding",
+									"value": "chunked"
+								},
+								{
+									"key": "Date",
+									"value": "Sat, 05 Jul 2025 05:28:07 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "close"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"status\": \"BAD_REQUEST\",\n    \"code\": \"BEAN_VALIDATION_ERROR\",\n    \"message\": null,\n    \"errors\": [\n        \"Book title is required\",\n        \"Book title should be with 3 to 100 characters\"\n    ]\n}"
+						},
+						{
+							"name": "CreateBook",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"author\":\"author5\",\r\n    \"title\":\"Title 5\",\r\n    \"description\" :\"Description test\",\r\n    \"price\":444\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{url}}/api/books",
+									"host": [
+										"{{url}}"
+									],
+									"path": [
+										"api",
+										"books"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Transfer-Encoding",
+									"value": "chunked"
+								},
+								{
+									"key": "Date",
+									"value": "Sat, 05 Jul 2025 06:13:54 GMT"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=60"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"status\": \"OK\",\n    \"code\": \"SUCCESS\",\n    \"message\": \"Successfully created book\",\n    \"data\": {\n        \"id\": null,\n        \"title\": \"Title 5\",\n        \"author\": \"author5\",\n        \"description\": \"Description test\",\n        \"price\": 444\n    }\n}"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Movies",
+			"item": [
+				{
+					"name": "createMOvie",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n            \"title\": \"Game of Throme\",\r\n            \"year\": 2011,\r\n            \"genre\": \"Fantasy,Adventure, Drama\",\r\n            \"comments\": null,\r\n            \"movieDetails\": {\r\n                \"description\": \"Game of Thrones ဟာ Westeros နဲ့ Essos ဆိုတဲ့ စိတ်ကူးယဉ်တိုက်ပွဲကြီးတွေဖြစ်ပွားတဲ့ ကမ္ဘာကြီးကို ဇာတ်ကြောင်းအဖြစ်ထားပြီး တရားဝင် အိမ်စုတွေ (Houses) အများကြီးက Iron Throne ကို ငြိမ်းချမ်းရေးမရှိတဲ့နည်းနဲ့ တော်လှန်မှု၊ ယဉ်ကျေးမှု၊ စစ်ပွဲနဲ့ အာဏာယှဉ်ပြိုင်ကြတယ်။ \"\r\n            }\r\n        }",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/api/movies",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"api",
+								"movies"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "createMOvie",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n            \"title\": \"Game of Throme\",\r\n            \"year\": 2011,\r\n            \"genre\": \"Fantasy,Adventure, Drama\",\r\n            \"comments\": null,\r\n            \"movieDetails\": {\r\n                \"description\": \"Game of Thrones ဟာ Westeros နဲ့ Essos ဆိုတဲ့ စိတ်ကူးယဉ်တိုက်ပွဲကြီးတွေဖြစ်ပွားတဲ့ ကမ္ဘာကြီးကို ဇာတ်ကြောင်းအဖြစ်ထားပြီး တရားဝင် အိမ်စုတွေ (Houses) အများကြီးက Iron Throne ကို ငြိမ်းချမ်းရေးမရှိတဲ့နည်းနဲ့ တော်လှန်မှု၊ ယဉ်ကျေးမှု၊ စစ်ပွဲနဲ့ အာဏာယှဉ်ပြိုင်ကြတယ်။ \"\r\n            }\r\n        }",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{url}}/api/movies",
+									"host": [
+										"{{url}}"
+									],
+									"path": [
+										"api",
+										"movies"
+									]
+								}
+							},
+							"status": "Created",
+							"code": 201,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Transfer-Encoding",
+									"value": "chunked"
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 22 Sep 2025 10:39:07 GMT"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=60"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"status\": \"CREATED\",\n    \"code\": \"SUCCESS\",\n    \"message\": \"Create movie\",\n    \"data\": {\n        \"id\": 114,\n        \"title\": \"Game of Throme\",\n        \"year\": 2011,\n        \"genre\": \"Fantasy,Adventure, Drama\",\n        \"comments\": null,\n        \"movieDetails\": {\n            \"description\": \"Game of Thrones ဟာ Westeros နဲ့ Essos ဆိုတဲ့ စိတ်ကူးယဉ်တိုက်ပွဲကြီးတွေဖြစ်ပွားတဲ့ ကမ္ဘာကြီးကို ဇာတ်ကြောင်းအဖြစ်ထားပြီး တရားဝင် အိမ်စုတွေ (Houses) အများကြီးက Iron Throne ကို ငြိမ်းချမ်းရေးမရှိတဲ့နည်းနဲ့ တော်လှန်မှု၊ ယဉ်ကျေးမှု၊ စစ်ပွဲနဲ့ အာဏာယှဉ်ပြိုင်ကြတယ်။ \"\n        }\n    },\n    \"responseAt\": \"2025-09-22T10:39:07.769+00:00\"\n}"
+						}
+					]
+				},
+				{
+					"name": "AssignActorToMovie",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/api/movies/7/assignment/actors/2",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"api",
+								"movies",
+								"7",
+								"assignment",
+								"actors",
+								"2"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "AssignActorToMovie",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{url}}/api/movies/7/assignment/actors/2",
+									"host": [
+										"{{url}}"
+									],
+									"path": [
+										"api",
+										"movies",
+										"7",
+										"assignment",
+										"actors",
+										"2"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Transfer-Encoding",
+									"value": "chunked"
+								},
+								{
+									"key": "Date",
+									"value": "Sun, 21 Sep 2025 07:37:05 GMT"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=60"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"status\": \"OK\",\n    \"code\": \"SUCCESS\",\n    \"message\": \"Assigned Actor to Movie \",\n    \"data\": {\n        \"id\": 2,\n        \"firstName\": \"Kate\",\n        \"lastName\": \"Winslet\",\n        \"birthday\": \"1975-10-10T17:30:00.000+00:00\",\n        \"gender\": \"FEMALE\"\n    },\n    \"responseAt\": \"2025-09-21T07:37:05.305+00:00\"\n}"
+						}
+					]
+				},
+				{
+					"name": "updateMovie",
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"title\": \"Super Man\",\r\n    \"year\": 1999,\r\n    \"genre\": \"Action\",\r\n    \"comments\": [\r\n                {\r\n                    \r\n                \"comment\": \"comment 1 for Movie Super Man\",\r\n                \"movieId\": 113\r\n                    \r\n                }\r\n            ],\r\n            \"movieDetails\": {\r\n                \"description\": \"  Description fOR Super Man\"\r\n            }\r\n        }",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/api/movies/113",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"api",
+								"movies",
+								"113"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "getAllMovies",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJhZG1pbiIsImlhdCI6MTc2Mjc3MzA5MiwiZXhwIjoxNzYyODA5MDkyfQ.BR692Y5nUEeZQ6DfAdefhYn5bZwJRj6FogY-U4wRtzAUbaqt7HmylTRk_e2i26sW_5t4HLO_zsYmy6ufn3k-Ug",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{url}}/api/movies",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"api",
+								"movies"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "getAllMovies",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{url}}/api/movies",
+									"host": [
+										"{{url}}"
+									],
+									"path": [
+										"api",
+										"movies"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Transfer-Encoding",
+									"value": "chunked"
+								},
+								{
+									"key": "Date",
+									"value": "Tue, 16 Sep 2025 09:47:05 GMT"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=60"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"status\": \"OK\",\n    \"code\": \"SUCCESS\",\n    \"message\": \"Get movie byID \",\n    \"data\": [\n        {\n            \"id\": 1,\n            \"title\": \"Titanic 2\",\n            \"year\": 2009,\n            \"genre\": \"Drama\",\n            \"comments\": [\n                {\n                    \"id\": 1,\n                    \"comment\": \"comment 1 for movie 1\",\n                    \"movieId\": 1\n                },\n                {\n                    \"id\": 2,\n                    \"comment\": \"comment 2 for movie 1\",\n                    \"movieId\": 1\n                },\n                {\n                    \"id\": 11,\n                    \"comment\": \"comment 3 for movie 1\",\n                    \"movieId\": 1\n                }\n            ],\n            \"movieDetails\": {\n                \"description\": \"Titanic 2  Description\"\n            }\n        },\n        {\n            \"id\": 2,\n            \"title\": \"ForestCast\",\n            \"year\": 2006,\n            \"genre\": \"Drama\",\n            \"comments\": [\n                {\n                    \"id\": 7,\n                    \"comment\": \"comment 1 for movie 2\",\n                    \"movieId\": 2\n                },\n                {\n                    \"id\": 8,\n                    \"comment\": \"comment 2 for movie 2\",\n                    \"movieId\": 2\n                }\n            ],\n            \"movieDetails\": {\n                \"description\": \"ForestCast Description\"\n            }\n        },\n        {\n            \"id\": 3,\n            \"title\": \"Inception\",\n            \"year\": 2009,\n            \"genre\": \"Action\",\n            \"comments\": [\n                {\n                    \"id\": 9,\n                    \"comment\": \"Comment 1 For Movie id 3\",\n                    \"movieId\": 3\n                }\n            ],\n            \"movieDetails\": {\n                \"description\": \"Movie 3 Description Update\"\n            }\n        },\n        {\n            \"id\": 6,\n            \"title\": \"Spider Man\",\n            \"year\": 2012,\n            \"genre\": \"Sci-Fi\",\n            \"comments\": [\n                {\n                    \"id\": 5,\n                    \"comment\": \"comment 1 for movie 6\",\n                    \"movieId\": 6\n                },\n                {\n                    \"id\": 6,\n                    \"comment\": \"comment 2 for movie 6\",\n                    \"movieId\": 6\n                }\n            ],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 7,\n            \"title\": \"Super Man\",\n            \"year\": 2015,\n            \"genre\": \"Action\",\n            \"comments\": [\n                {\n                    \"id\": 10,\n                    \"comment\": \"Comment 1 for movie 7\",\n                    \"movieId\": 7\n                }\n            ],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 9,\n            \"title\": \"The Matrix\",\n            \"year\": 2011,\n            \"genre\": \"Sci-Fi\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 12,\n            \"title\": \"Movie 11\",\n            \"year\": 2013,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 13,\n            \"title\": \"Movie 12\",\n            \"year\": 2004,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 14,\n            \"title\": \"Movie 13\",\n            \"year\": 2012,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 15,\n            \"title\": \"Movie 14\",\n            \"year\": 2003,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 16,\n            \"title\": \"Movie 15\",\n            \"year\": 2013,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 17,\n            \"title\": \"Movie 16\",\n            \"year\": 2010,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 18,\n            \"title\": \"Movie 17\",\n            \"year\": 2014,\n            \"genre\": \"Action\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 19,\n            \"title\": \"Movie 18\",\n            \"year\": 2018,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 20,\n            \"title\": \"Movie 19\",\n            \"year\": 2022,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 21,\n            \"title\": \"Movie 20\",\n            \"year\": 2025,\n            \"genre\": \"Action\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 22,\n            \"title\": \"Movie 21\",\n            \"year\": 2015,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 23,\n            \"title\": \"Movie 22\",\n            \"year\": 2011,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 24,\n            \"title\": \"Movie 23\",\n            \"year\": 2011,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 25,\n            \"title\": \"Movie 24\",\n            \"year\": 2013,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 26,\n            \"title\": \"Movie 25\",\n            \"year\": 2012,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 27,\n            \"title\": \"Movie 26\",\n            \"year\": 2012,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 104,\n            \"title\": \"Titanic 2 real\",\n            \"year\": 2025,\n            \"genre\": \"Sci-Fi\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 109,\n            \"title\": \"Bad Man\",\n            \"year\": 1999,\n            \"genre\": \"Action\",\n            \"comments\": [],\n            \"movieDetails\": {\n                \"description\": \"  Description fOR Bad Man\"\n            }\n        },\n        {\n            \"id\": 111,\n            \"title\": \"Spider Man\",\n            \"year\": 1999,\n            \"genre\": \"Action\",\n            \"comments\": [],\n            \"movieDetails\": {\n                \"description\": \"  Description fOR Spider Mannnnnn\"\n            }\n        }\n    ]\n}"
+						}
+					]
+				},
+				{
+					"name": "GetActorsInMovie",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{url}}/api/movies/7/actors",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"api",
+								"movies",
+								"7",
+								"actors"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "getAllMovies",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{url}}/api/movies",
+									"host": [
+										"{{url}}"
+									],
+									"path": [
+										"api",
+										"movies"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Transfer-Encoding",
+									"value": "chunked"
+								},
+								{
+									"key": "Date",
+									"value": "Tue, 16 Sep 2025 09:47:05 GMT"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=60"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"status\": \"OK\",\n    \"code\": \"SUCCESS\",\n    \"message\": \"Get movie byID \",\n    \"data\": [\n        {\n            \"id\": 1,\n            \"title\": \"Titanic 2\",\n            \"year\": 2009,\n            \"genre\": \"Drama\",\n            \"comments\": [\n                {\n                    \"id\": 1,\n                    \"comment\": \"comment 1 for movie 1\",\n                    \"movieId\": 1\n                },\n                {\n                    \"id\": 2,\n                    \"comment\": \"comment 2 for movie 1\",\n                    \"movieId\": 1\n                },\n                {\n                    \"id\": 11,\n                    \"comment\": \"comment 3 for movie 1\",\n                    \"movieId\": 1\n                }\n            ],\n            \"movieDetails\": {\n                \"description\": \"Titanic 2  Description\"\n            }\n        },\n        {\n            \"id\": 2,\n            \"title\": \"ForestCast\",\n            \"year\": 2006,\n            \"genre\": \"Drama\",\n            \"comments\": [\n                {\n                    \"id\": 7,\n                    \"comment\": \"comment 1 for movie 2\",\n                    \"movieId\": 2\n                },\n                {\n                    \"id\": 8,\n                    \"comment\": \"comment 2 for movie 2\",\n                    \"movieId\": 2\n                }\n            ],\n            \"movieDetails\": {\n                \"description\": \"ForestCast Description\"\n            }\n        },\n        {\n            \"id\": 3,\n            \"title\": \"Inception\",\n            \"year\": 2009,\n            \"genre\": \"Action\",\n            \"comments\": [\n                {\n                    \"id\": 9,\n                    \"comment\": \"Comment 1 For Movie id 3\",\n                    \"movieId\": 3\n                }\n            ],\n            \"movieDetails\": {\n                \"description\": \"Movie 3 Description Update\"\n            }\n        },\n        {\n            \"id\": 6,\n            \"title\": \"Spider Man\",\n            \"year\": 2012,\n            \"genre\": \"Sci-Fi\",\n            \"comments\": [\n                {\n                    \"id\": 5,\n                    \"comment\": \"comment 1 for movie 6\",\n                    \"movieId\": 6\n                },\n                {\n                    \"id\": 6,\n                    \"comment\": \"comment 2 for movie 6\",\n                    \"movieId\": 6\n                }\n            ],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 7,\n            \"title\": \"Super Man\",\n            \"year\": 2015,\n            \"genre\": \"Action\",\n            \"comments\": [\n                {\n                    \"id\": 10,\n                    \"comment\": \"Comment 1 for movie 7\",\n                    \"movieId\": 7\n                }\n            ],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 9,\n            \"title\": \"The Matrix\",\n            \"year\": 2011,\n            \"genre\": \"Sci-Fi\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 12,\n            \"title\": \"Movie 11\",\n            \"year\": 2013,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 13,\n            \"title\": \"Movie 12\",\n            \"year\": 2004,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 14,\n            \"title\": \"Movie 13\",\n            \"year\": 2012,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 15,\n            \"title\": \"Movie 14\",\n            \"year\": 2003,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 16,\n            \"title\": \"Movie 15\",\n            \"year\": 2013,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 17,\n            \"title\": \"Movie 16\",\n            \"year\": 2010,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 18,\n            \"title\": \"Movie 17\",\n            \"year\": 2014,\n            \"genre\": \"Action\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 19,\n            \"title\": \"Movie 18\",\n            \"year\": 2018,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 20,\n            \"title\": \"Movie 19\",\n            \"year\": 2022,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 21,\n            \"title\": \"Movie 20\",\n            \"year\": 2025,\n            \"genre\": \"Action\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 22,\n            \"title\": \"Movie 21\",\n            \"year\": 2015,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 23,\n            \"title\": \"Movie 22\",\n            \"year\": 2011,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 24,\n            \"title\": \"Movie 23\",\n            \"year\": 2011,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 25,\n            \"title\": \"Movie 24\",\n            \"year\": 2013,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 26,\n            \"title\": \"Movie 25\",\n            \"year\": 2012,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 27,\n            \"title\": \"Movie 26\",\n            \"year\": 2012,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 104,\n            \"title\": \"Titanic 2 real\",\n            \"year\": 2025,\n            \"genre\": \"Sci-Fi\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 109,\n            \"title\": \"Bad Man\",\n            \"year\": 1999,\n            \"genre\": \"Action\",\n            \"comments\": [],\n            \"movieDetails\": {\n                \"description\": \"  Description fOR Bad Man\"\n            }\n        },\n        {\n            \"id\": 111,\n            \"title\": \"Spider Man\",\n            \"year\": 1999,\n            \"genre\": \"Action\",\n            \"comments\": [],\n            \"movieDetails\": {\n                \"description\": \"  Description fOR Spider Mannnnnn\"\n            }\n        }\n    ]\n}"
+						}
+					]
+				},
+				{
+					"name": "getMovieById",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{url}}/api/movies/9",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"api",
+								"movies",
+								"9"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Not Found",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{url}}/api/movies/7",
+									"host": [
+										"{{url}}"
+									],
+									"path": [
+										"api",
+										"movies",
+										"7"
+									]
+								}
+							},
+							"status": "Not Found",
+							"code": 404,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Transfer-Encoding",
+									"value": "chunked"
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 22 Sep 2025 10:45:13 GMT"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=60"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"status\": \"NOT_FOUND\",\n    \"code\": \"NOT_FOUND\",\n    \"message\": \"Movie not found\",\n    \"responseAt\": \"2025-09-22T10:45:13.692+00:00\",\n    \"errors\": [\n        \"Movie not found\"\n    ]\n}"
+						},
+						{
+							"name": "Success",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{url}}/api/movies/9",
+									"host": [
+										"{{url}}"
+									],
+									"path": [
+										"api",
+										"movies",
+										"9"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Transfer-Encoding",
+									"value": "chunked"
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 22 Sep 2025 10:46:33 GMT"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=60"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"status\": \"OK\",\n    \"code\": \"SUCCESS\",\n    \"message\": \"Get movie byID \",\n    \"data\": {\n        \"id\": 9,\n        \"title\": \"The Matrix\",\n        \"year\": 2011,\n        \"genre\": \"Sci-Fi\",\n        \"comments\": [],\n        \"movieDetails\": null\n    },\n    \"responseAt\": \"2025-09-22T10:46:33.468+00:00\"\n}"
+						}
+					]
+				},
+				{
+					"name": "DeleteMovie",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{url}}/api/movies/110",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"api",
+								"movies",
+								"110"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Actor",
+			"item": [
+				{
+					"name": "getAllActors",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{url}}/api/actors",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"api",
+								"actors"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "getAllMovies",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{url}}/api/movies",
+									"host": [
+										"{{url}}"
+									],
+									"path": [
+										"api",
+										"movies"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Transfer-Encoding",
+									"value": "chunked"
+								},
+								{
+									"key": "Date",
+									"value": "Tue, 16 Sep 2025 09:47:05 GMT"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=60"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"status\": \"OK\",\n    \"code\": \"SUCCESS\",\n    \"message\": \"Get movie byID \",\n    \"data\": [\n        {\n            \"id\": 1,\n            \"title\": \"Titanic 2\",\n            \"year\": 2009,\n            \"genre\": \"Drama\",\n            \"comments\": [\n                {\n                    \"id\": 1,\n                    \"comment\": \"comment 1 for movie 1\",\n                    \"movieId\": 1\n                },\n                {\n                    \"id\": 2,\n                    \"comment\": \"comment 2 for movie 1\",\n                    \"movieId\": 1\n                },\n                {\n                    \"id\": 11,\n                    \"comment\": \"comment 3 for movie 1\",\n                    \"movieId\": 1\n                }\n            ],\n            \"movieDetails\": {\n                \"description\": \"Titanic 2  Description\"\n            }\n        },\n        {\n            \"id\": 2,\n            \"title\": \"ForestCast\",\n            \"year\": 2006,\n            \"genre\": \"Drama\",\n            \"comments\": [\n                {\n                    \"id\": 7,\n                    \"comment\": \"comment 1 for movie 2\",\n                    \"movieId\": 2\n                },\n                {\n                    \"id\": 8,\n                    \"comment\": \"comment 2 for movie 2\",\n                    \"movieId\": 2\n                }\n            ],\n            \"movieDetails\": {\n                \"description\": \"ForestCast Description\"\n            }\n        },\n        {\n            \"id\": 3,\n            \"title\": \"Inception\",\n            \"year\": 2009,\n            \"genre\": \"Action\",\n            \"comments\": [\n                {\n                    \"id\": 9,\n                    \"comment\": \"Comment 1 For Movie id 3\",\n                    \"movieId\": 3\n                }\n            ],\n            \"movieDetails\": {\n                \"description\": \"Movie 3 Description Update\"\n            }\n        },\n        {\n            \"id\": 6,\n            \"title\": \"Spider Man\",\n            \"year\": 2012,\n            \"genre\": \"Sci-Fi\",\n            \"comments\": [\n                {\n                    \"id\": 5,\n                    \"comment\": \"comment 1 for movie 6\",\n                    \"movieId\": 6\n                },\n                {\n                    \"id\": 6,\n                    \"comment\": \"comment 2 for movie 6\",\n                    \"movieId\": 6\n                }\n            ],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 7,\n            \"title\": \"Super Man\",\n            \"year\": 2015,\n            \"genre\": \"Action\",\n            \"comments\": [\n                {\n                    \"id\": 10,\n                    \"comment\": \"Comment 1 for movie 7\",\n                    \"movieId\": 7\n                }\n            ],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 9,\n            \"title\": \"The Matrix\",\n            \"year\": 2011,\n            \"genre\": \"Sci-Fi\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 12,\n            \"title\": \"Movie 11\",\n            \"year\": 2013,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 13,\n            \"title\": \"Movie 12\",\n            \"year\": 2004,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 14,\n            \"title\": \"Movie 13\",\n            \"year\": 2012,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 15,\n            \"title\": \"Movie 14\",\n            \"year\": 2003,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 16,\n            \"title\": \"Movie 15\",\n            \"year\": 2013,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 17,\n            \"title\": \"Movie 16\",\n            \"year\": 2010,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 18,\n            \"title\": \"Movie 17\",\n            \"year\": 2014,\n            \"genre\": \"Action\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 19,\n            \"title\": \"Movie 18\",\n            \"year\": 2018,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 20,\n            \"title\": \"Movie 19\",\n            \"year\": 2022,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 21,\n            \"title\": \"Movie 20\",\n            \"year\": 2025,\n            \"genre\": \"Action\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 22,\n            \"title\": \"Movie 21\",\n            \"year\": 2015,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 23,\n            \"title\": \"Movie 22\",\n            \"year\": 2011,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 24,\n            \"title\": \"Movie 23\",\n            \"year\": 2011,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 25,\n            \"title\": \"Movie 24\",\n            \"year\": 2013,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 26,\n            \"title\": \"Movie 25\",\n            \"year\": 2012,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 27,\n            \"title\": \"Movie 26\",\n            \"year\": 2012,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 104,\n            \"title\": \"Titanic 2 real\",\n            \"year\": 2025,\n            \"genre\": \"Sci-Fi\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 109,\n            \"title\": \"Bad Man\",\n            \"year\": 1999,\n            \"genre\": \"Action\",\n            \"comments\": [],\n            \"movieDetails\": {\n                \"description\": \"  Description fOR Bad Man\"\n            }\n        },\n        {\n            \"id\": 111,\n            \"title\": \"Spider Man\",\n            \"year\": 1999,\n            \"genre\": \"Action\",\n            \"comments\": [],\n            \"movieDetails\": {\n                \"description\": \"  Description fOR Spider Mannnnnn\"\n            }\n        }\n    ]\n}"
+						}
+					]
+				},
+				{
+					"name": "getActorById",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{url}}/api/actors/1",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"api",
+								"actors",
+								"1"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "getAllMovies",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{url}}/api/movies",
+									"host": [
+										"{{url}}"
+									],
+									"path": [
+										"api",
+										"movies"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Transfer-Encoding",
+									"value": "chunked"
+								},
+								{
+									"key": "Date",
+									"value": "Tue, 16 Sep 2025 09:47:05 GMT"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=60"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"status\": \"OK\",\n    \"code\": \"SUCCESS\",\n    \"message\": \"Get movie byID \",\n    \"data\": [\n        {\n            \"id\": 1,\n            \"title\": \"Titanic 2\",\n            \"year\": 2009,\n            \"genre\": \"Drama\",\n            \"comments\": [\n                {\n                    \"id\": 1,\n                    \"comment\": \"comment 1 for movie 1\",\n                    \"movieId\": 1\n                },\n                {\n                    \"id\": 2,\n                    \"comment\": \"comment 2 for movie 1\",\n                    \"movieId\": 1\n                },\n                {\n                    \"id\": 11,\n                    \"comment\": \"comment 3 for movie 1\",\n                    \"movieId\": 1\n                }\n            ],\n            \"movieDetails\": {\n                \"description\": \"Titanic 2  Description\"\n            }\n        },\n        {\n            \"id\": 2,\n            \"title\": \"ForestCast\",\n            \"year\": 2006,\n            \"genre\": \"Drama\",\n            \"comments\": [\n                {\n                    \"id\": 7,\n                    \"comment\": \"comment 1 for movie 2\",\n                    \"movieId\": 2\n                },\n                {\n                    \"id\": 8,\n                    \"comment\": \"comment 2 for movie 2\",\n                    \"movieId\": 2\n                }\n            ],\n            \"movieDetails\": {\n                \"description\": \"ForestCast Description\"\n            }\n        },\n        {\n            \"id\": 3,\n            \"title\": \"Inception\",\n            \"year\": 2009,\n            \"genre\": \"Action\",\n            \"comments\": [\n                {\n                    \"id\": 9,\n                    \"comment\": \"Comment 1 For Movie id 3\",\n                    \"movieId\": 3\n                }\n            ],\n            \"movieDetails\": {\n                \"description\": \"Movie 3 Description Update\"\n            }\n        },\n        {\n            \"id\": 6,\n            \"title\": \"Spider Man\",\n            \"year\": 2012,\n            \"genre\": \"Sci-Fi\",\n            \"comments\": [\n                {\n                    \"id\": 5,\n                    \"comment\": \"comment 1 for movie 6\",\n                    \"movieId\": 6\n                },\n                {\n                    \"id\": 6,\n                    \"comment\": \"comment 2 for movie 6\",\n                    \"movieId\": 6\n                }\n            ],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 7,\n            \"title\": \"Super Man\",\n            \"year\": 2015,\n            \"genre\": \"Action\",\n            \"comments\": [\n                {\n                    \"id\": 10,\n                    \"comment\": \"Comment 1 for movie 7\",\n                    \"movieId\": 7\n                }\n            ],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 9,\n            \"title\": \"The Matrix\",\n            \"year\": 2011,\n            \"genre\": \"Sci-Fi\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 12,\n            \"title\": \"Movie 11\",\n            \"year\": 2013,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 13,\n            \"title\": \"Movie 12\",\n            \"year\": 2004,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 14,\n            \"title\": \"Movie 13\",\n            \"year\": 2012,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 15,\n            \"title\": \"Movie 14\",\n            \"year\": 2003,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 16,\n            \"title\": \"Movie 15\",\n            \"year\": 2013,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 17,\n            \"title\": \"Movie 16\",\n            \"year\": 2010,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 18,\n            \"title\": \"Movie 17\",\n            \"year\": 2014,\n            \"genre\": \"Action\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 19,\n            \"title\": \"Movie 18\",\n            \"year\": 2018,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 20,\n            \"title\": \"Movie 19\",\n            \"year\": 2022,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 21,\n            \"title\": \"Movie 20\",\n            \"year\": 2025,\n            \"genre\": \"Action\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 22,\n            \"title\": \"Movie 21\",\n            \"year\": 2015,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 23,\n            \"title\": \"Movie 22\",\n            \"year\": 2011,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 24,\n            \"title\": \"Movie 23\",\n            \"year\": 2011,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 25,\n            \"title\": \"Movie 24\",\n            \"year\": 2013,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 26,\n            \"title\": \"Movie 25\",\n            \"year\": 2012,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 27,\n            \"title\": \"Movie 26\",\n            \"year\": 2012,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 104,\n            \"title\": \"Titanic 2 real\",\n            \"year\": 2025,\n            \"genre\": \"Sci-Fi\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 109,\n            \"title\": \"Bad Man\",\n            \"year\": 1999,\n            \"genre\": \"Action\",\n            \"comments\": [],\n            \"movieDetails\": {\n                \"description\": \"  Description fOR Bad Man\"\n            }\n        },\n        {\n            \"id\": 111,\n            \"title\": \"Spider Man\",\n            \"year\": 1999,\n            \"genre\": \"Action\",\n            \"comments\": [],\n            \"movieDetails\": {\n                \"description\": \"  Description fOR Spider Mannnnnn\"\n            }\n        }\n    ]\n}"
+						}
+					]
+				},
+				{
+					"name": "DeleteActor",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{url}}/api/actors/8",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"api",
+								"actors",
+								"8"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "getAllMovies",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{url}}/api/movies",
+									"host": [
+										"{{url}}"
+									],
+									"path": [
+										"api",
+										"movies"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Transfer-Encoding",
+									"value": "chunked"
+								},
+								{
+									"key": "Date",
+									"value": "Tue, 16 Sep 2025 09:47:05 GMT"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=60"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"status\": \"OK\",\n    \"code\": \"SUCCESS\",\n    \"message\": \"Get movie byID \",\n    \"data\": [\n        {\n            \"id\": 1,\n            \"title\": \"Titanic 2\",\n            \"year\": 2009,\n            \"genre\": \"Drama\",\n            \"comments\": [\n                {\n                    \"id\": 1,\n                    \"comment\": \"comment 1 for movie 1\",\n                    \"movieId\": 1\n                },\n                {\n                    \"id\": 2,\n                    \"comment\": \"comment 2 for movie 1\",\n                    \"movieId\": 1\n                },\n                {\n                    \"id\": 11,\n                    \"comment\": \"comment 3 for movie 1\",\n                    \"movieId\": 1\n                }\n            ],\n            \"movieDetails\": {\n                \"description\": \"Titanic 2  Description\"\n            }\n        },\n        {\n            \"id\": 2,\n            \"title\": \"ForestCast\",\n            \"year\": 2006,\n            \"genre\": \"Drama\",\n            \"comments\": [\n                {\n                    \"id\": 7,\n                    \"comment\": \"comment 1 for movie 2\",\n                    \"movieId\": 2\n                },\n                {\n                    \"id\": 8,\n                    \"comment\": \"comment 2 for movie 2\",\n                    \"movieId\": 2\n                }\n            ],\n            \"movieDetails\": {\n                \"description\": \"ForestCast Description\"\n            }\n        },\n        {\n            \"id\": 3,\n            \"title\": \"Inception\",\n            \"year\": 2009,\n            \"genre\": \"Action\",\n            \"comments\": [\n                {\n                    \"id\": 9,\n                    \"comment\": \"Comment 1 For Movie id 3\",\n                    \"movieId\": 3\n                }\n            ],\n            \"movieDetails\": {\n                \"description\": \"Movie 3 Description Update\"\n            }\n        },\n        {\n            \"id\": 6,\n            \"title\": \"Spider Man\",\n            \"year\": 2012,\n            \"genre\": \"Sci-Fi\",\n            \"comments\": [\n                {\n                    \"id\": 5,\n                    \"comment\": \"comment 1 for movie 6\",\n                    \"movieId\": 6\n                },\n                {\n                    \"id\": 6,\n                    \"comment\": \"comment 2 for movie 6\",\n                    \"movieId\": 6\n                }\n            ],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 7,\n            \"title\": \"Super Man\",\n            \"year\": 2015,\n            \"genre\": \"Action\",\n            \"comments\": [\n                {\n                    \"id\": 10,\n                    \"comment\": \"Comment 1 for movie 7\",\n                    \"movieId\": 7\n                }\n            ],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 9,\n            \"title\": \"The Matrix\",\n            \"year\": 2011,\n            \"genre\": \"Sci-Fi\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 12,\n            \"title\": \"Movie 11\",\n            \"year\": 2013,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 13,\n            \"title\": \"Movie 12\",\n            \"year\": 2004,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 14,\n            \"title\": \"Movie 13\",\n            \"year\": 2012,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 15,\n            \"title\": \"Movie 14\",\n            \"year\": 2003,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 16,\n            \"title\": \"Movie 15\",\n            \"year\": 2013,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 17,\n            \"title\": \"Movie 16\",\n            \"year\": 2010,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 18,\n            \"title\": \"Movie 17\",\n            \"year\": 2014,\n            \"genre\": \"Action\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 19,\n            \"title\": \"Movie 18\",\n            \"year\": 2018,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 20,\n            \"title\": \"Movie 19\",\n            \"year\": 2022,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 21,\n            \"title\": \"Movie 20\",\n            \"year\": 2025,\n            \"genre\": \"Action\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 22,\n            \"title\": \"Movie 21\",\n            \"year\": 2015,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 23,\n            \"title\": \"Movie 22\",\n            \"year\": 2011,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 24,\n            \"title\": \"Movie 23\",\n            \"year\": 2011,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 25,\n            \"title\": \"Movie 24\",\n            \"year\": 2013,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 26,\n            \"title\": \"Movie 25\",\n            \"year\": 2012,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 27,\n            \"title\": \"Movie 26\",\n            \"year\": 2012,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 104,\n            \"title\": \"Titanic 2 real\",\n            \"year\": 2025,\n            \"genre\": \"Sci-Fi\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 109,\n            \"title\": \"Bad Man\",\n            \"year\": 1999,\n            \"genre\": \"Action\",\n            \"comments\": [],\n            \"movieDetails\": {\n                \"description\": \"  Description fOR Bad Man\"\n            }\n        },\n        {\n            \"id\": 111,\n            \"title\": \"Spider Man\",\n            \"year\": 1999,\n            \"genre\": \"Action\",\n            \"comments\": [],\n            \"movieDetails\": {\n                \"description\": \"  Description fOR Spider Mannnnnn\"\n            }\n        }\n    ]\n}"
+						}
+					]
+				},
+				{
+					"name": "createActor",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{ \r\n\r\n    \"firstName\":\"To delete \",\r\n    \"lastName\":\"Aung\",\r\n    \"birthday\":\"1990-09-18T02:52:26.277+00:00\",\r\n    \"gender\":\"Female\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/api/actors",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"api",
+								"actors"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "getAllMovies",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{url}}/api/movies",
+									"host": [
+										"{{url}}"
+									],
+									"path": [
+										"api",
+										"movies"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Transfer-Encoding",
+									"value": "chunked"
+								},
+								{
+									"key": "Date",
+									"value": "Tue, 16 Sep 2025 09:47:05 GMT"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=60"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"status\": \"OK\",\n    \"code\": \"SUCCESS\",\n    \"message\": \"Get movie byID \",\n    \"data\": [\n        {\n            \"id\": 1,\n            \"title\": \"Titanic 2\",\n            \"year\": 2009,\n            \"genre\": \"Drama\",\n            \"comments\": [\n                {\n                    \"id\": 1,\n                    \"comment\": \"comment 1 for movie 1\",\n                    \"movieId\": 1\n                },\n                {\n                    \"id\": 2,\n                    \"comment\": \"comment 2 for movie 1\",\n                    \"movieId\": 1\n                },\n                {\n                    \"id\": 11,\n                    \"comment\": \"comment 3 for movie 1\",\n                    \"movieId\": 1\n                }\n            ],\n            \"movieDetails\": {\n                \"description\": \"Titanic 2  Description\"\n            }\n        },\n        {\n            \"id\": 2,\n            \"title\": \"ForestCast\",\n            \"year\": 2006,\n            \"genre\": \"Drama\",\n            \"comments\": [\n                {\n                    \"id\": 7,\n                    \"comment\": \"comment 1 for movie 2\",\n                    \"movieId\": 2\n                },\n                {\n                    \"id\": 8,\n                    \"comment\": \"comment 2 for movie 2\",\n                    \"movieId\": 2\n                }\n            ],\n            \"movieDetails\": {\n                \"description\": \"ForestCast Description\"\n            }\n        },\n        {\n            \"id\": 3,\n            \"title\": \"Inception\",\n            \"year\": 2009,\n            \"genre\": \"Action\",\n            \"comments\": [\n                {\n                    \"id\": 9,\n                    \"comment\": \"Comment 1 For Movie id 3\",\n                    \"movieId\": 3\n                }\n            ],\n            \"movieDetails\": {\n                \"description\": \"Movie 3 Description Update\"\n            }\n        },\n        {\n            \"id\": 6,\n            \"title\": \"Spider Man\",\n            \"year\": 2012,\n            \"genre\": \"Sci-Fi\",\n            \"comments\": [\n                {\n                    \"id\": 5,\n                    \"comment\": \"comment 1 for movie 6\",\n                    \"movieId\": 6\n                },\n                {\n                    \"id\": 6,\n                    \"comment\": \"comment 2 for movie 6\",\n                    \"movieId\": 6\n                }\n            ],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 7,\n            \"title\": \"Super Man\",\n            \"year\": 2015,\n            \"genre\": \"Action\",\n            \"comments\": [\n                {\n                    \"id\": 10,\n                    \"comment\": \"Comment 1 for movie 7\",\n                    \"movieId\": 7\n                }\n            ],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 9,\n            \"title\": \"The Matrix\",\n            \"year\": 2011,\n            \"genre\": \"Sci-Fi\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 12,\n            \"title\": \"Movie 11\",\n            \"year\": 2013,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 13,\n            \"title\": \"Movie 12\",\n            \"year\": 2004,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 14,\n            \"title\": \"Movie 13\",\n            \"year\": 2012,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 15,\n            \"title\": \"Movie 14\",\n            \"year\": 2003,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 16,\n            \"title\": \"Movie 15\",\n            \"year\": 2013,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 17,\n            \"title\": \"Movie 16\",\n            \"year\": 2010,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 18,\n            \"title\": \"Movie 17\",\n            \"year\": 2014,\n            \"genre\": \"Action\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 19,\n            \"title\": \"Movie 18\",\n            \"year\": 2018,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 20,\n            \"title\": \"Movie 19\",\n            \"year\": 2022,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 21,\n            \"title\": \"Movie 20\",\n            \"year\": 2025,\n            \"genre\": \"Action\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 22,\n            \"title\": \"Movie 21\",\n            \"year\": 2015,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 23,\n            \"title\": \"Movie 22\",\n            \"year\": 2011,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 24,\n            \"title\": \"Movie 23\",\n            \"year\": 2011,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 25,\n            \"title\": \"Movie 24\",\n            \"year\": 2013,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 26,\n            \"title\": \"Movie 25\",\n            \"year\": 2012,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 27,\n            \"title\": \"Movie 26\",\n            \"year\": 2012,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 104,\n            \"title\": \"Titanic 2 real\",\n            \"year\": 2025,\n            \"genre\": \"Sci-Fi\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 109,\n            \"title\": \"Bad Man\",\n            \"year\": 1999,\n            \"genre\": \"Action\",\n            \"comments\": [],\n            \"movieDetails\": {\n                \"description\": \"  Description fOR Bad Man\"\n            }\n        },\n        {\n            \"id\": 111,\n            \"title\": \"Spider Man\",\n            \"year\": 1999,\n            \"genre\": \"Action\",\n            \"comments\": [],\n            \"movieDetails\": {\n                \"description\": \"  Description fOR Spider Mannnnnn\"\n            }\n        }\n    ]\n}"
+						}
+					]
+				},
+				{
+					"name": "updateActor",
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{ \r\n    \"id\":4,\r\n    \"firstName\":\"Nay\",\r\n    \"lastName\":\"Toe\",\r\n    \"birthday\":\"1980-02-22T02:52:26.277+00:00\",\r\n    \"gender\":\"Male\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/api/actors/4",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"api",
+								"actors",
+								"4"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "getAllMovies",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{url}}/api/movies",
+									"host": [
+										"{{url}}"
+									],
+									"path": [
+										"api",
+										"movies"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Transfer-Encoding",
+									"value": "chunked"
+								},
+								{
+									"key": "Date",
+									"value": "Tue, 16 Sep 2025 09:47:05 GMT"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=60"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"status\": \"OK\",\n    \"code\": \"SUCCESS\",\n    \"message\": \"Get movie byID \",\n    \"data\": [\n        {\n            \"id\": 1,\n            \"title\": \"Titanic 2\",\n            \"year\": 2009,\n            \"genre\": \"Drama\",\n            \"comments\": [\n                {\n                    \"id\": 1,\n                    \"comment\": \"comment 1 for movie 1\",\n                    \"movieId\": 1\n                },\n                {\n                    \"id\": 2,\n                    \"comment\": \"comment 2 for movie 1\",\n                    \"movieId\": 1\n                },\n                {\n                    \"id\": 11,\n                    \"comment\": \"comment 3 for movie 1\",\n                    \"movieId\": 1\n                }\n            ],\n            \"movieDetails\": {\n                \"description\": \"Titanic 2  Description\"\n            }\n        },\n        {\n            \"id\": 2,\n            \"title\": \"ForestCast\",\n            \"year\": 2006,\n            \"genre\": \"Drama\",\n            \"comments\": [\n                {\n                    \"id\": 7,\n                    \"comment\": \"comment 1 for movie 2\",\n                    \"movieId\": 2\n                },\n                {\n                    \"id\": 8,\n                    \"comment\": \"comment 2 for movie 2\",\n                    \"movieId\": 2\n                }\n            ],\n            \"movieDetails\": {\n                \"description\": \"ForestCast Description\"\n            }\n        },\n        {\n            \"id\": 3,\n            \"title\": \"Inception\",\n            \"year\": 2009,\n            \"genre\": \"Action\",\n            \"comments\": [\n                {\n                    \"id\": 9,\n                    \"comment\": \"Comment 1 For Movie id 3\",\n                    \"movieId\": 3\n                }\n            ],\n            \"movieDetails\": {\n                \"description\": \"Movie 3 Description Update\"\n            }\n        },\n        {\n            \"id\": 6,\n            \"title\": \"Spider Man\",\n            \"year\": 2012,\n            \"genre\": \"Sci-Fi\",\n            \"comments\": [\n                {\n                    \"id\": 5,\n                    \"comment\": \"comment 1 for movie 6\",\n                    \"movieId\": 6\n                },\n                {\n                    \"id\": 6,\n                    \"comment\": \"comment 2 for movie 6\",\n                    \"movieId\": 6\n                }\n            ],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 7,\n            \"title\": \"Super Man\",\n            \"year\": 2015,\n            \"genre\": \"Action\",\n            \"comments\": [\n                {\n                    \"id\": 10,\n                    \"comment\": \"Comment 1 for movie 7\",\n                    \"movieId\": 7\n                }\n            ],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 9,\n            \"title\": \"The Matrix\",\n            \"year\": 2011,\n            \"genre\": \"Sci-Fi\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 12,\n            \"title\": \"Movie 11\",\n            \"year\": 2013,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 13,\n            \"title\": \"Movie 12\",\n            \"year\": 2004,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 14,\n            \"title\": \"Movie 13\",\n            \"year\": 2012,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 15,\n            \"title\": \"Movie 14\",\n            \"year\": 2003,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 16,\n            \"title\": \"Movie 15\",\n            \"year\": 2013,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 17,\n            \"title\": \"Movie 16\",\n            \"year\": 2010,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 18,\n            \"title\": \"Movie 17\",\n            \"year\": 2014,\n            \"genre\": \"Action\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 19,\n            \"title\": \"Movie 18\",\n            \"year\": 2018,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 20,\n            \"title\": \"Movie 19\",\n            \"year\": 2022,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 21,\n            \"title\": \"Movie 20\",\n            \"year\": 2025,\n            \"genre\": \"Action\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 22,\n            \"title\": \"Movie 21\",\n            \"year\": 2015,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 23,\n            \"title\": \"Movie 22\",\n            \"year\": 2011,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 24,\n            \"title\": \"Movie 23\",\n            \"year\": 2011,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 25,\n            \"title\": \"Movie 24\",\n            \"year\": 2013,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 26,\n            \"title\": \"Movie 25\",\n            \"year\": 2012,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 27,\n            \"title\": \"Movie 26\",\n            \"year\": 2012,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 104,\n            \"title\": \"Titanic 2 real\",\n            \"year\": 2025,\n            \"genre\": \"Sci-Fi\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 109,\n            \"title\": \"Bad Man\",\n            \"year\": 1999,\n            \"genre\": \"Action\",\n            \"comments\": [],\n            \"movieDetails\": {\n                \"description\": \"  Description fOR Bad Man\"\n            }\n        },\n        {\n            \"id\": 111,\n            \"title\": \"Spider Man\",\n            \"year\": 1999,\n            \"genre\": \"Action\",\n            \"comments\": [],\n            \"movieDetails\": {\n                \"description\": \"  Description fOR Spider Mannnnnn\"\n            }\n        }\n    ]\n}"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "auth",
+			"item": [
+				{
+					"name": "Login",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"username\":\"admin\",\r\n    \"password\":\"admin\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/api/auth/login",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "register",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"username\":\"admin\",\r\n    \"password\":\"admin\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/api/auth/login",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"login"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Admin",
+			"item": [
+				{
+					"name": "GetAdminData",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{url}}/api/movies",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"api",
+								"movies"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "getAllMovies",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{url}}/api/movies",
+									"host": [
+										"{{url}}"
+									],
+									"path": [
+										"api",
+										"movies"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Transfer-Encoding",
+									"value": "chunked"
+								},
+								{
+									"key": "Date",
+									"value": "Tue, 16 Sep 2025 09:47:05 GMT"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=60"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"status\": \"OK\",\n    \"code\": \"SUCCESS\",\n    \"message\": \"Get movie byID \",\n    \"data\": [\n        {\n            \"id\": 1,\n            \"title\": \"Titanic 2\",\n            \"year\": 2009,\n            \"genre\": \"Drama\",\n            \"comments\": [\n                {\n                    \"id\": 1,\n                    \"comment\": \"comment 1 for movie 1\",\n                    \"movieId\": 1\n                },\n                {\n                    \"id\": 2,\n                    \"comment\": \"comment 2 for movie 1\",\n                    \"movieId\": 1\n                },\n                {\n                    \"id\": 11,\n                    \"comment\": \"comment 3 for movie 1\",\n                    \"movieId\": 1\n                }\n            ],\n            \"movieDetails\": {\n                \"description\": \"Titanic 2  Description\"\n            }\n        },\n        {\n            \"id\": 2,\n            \"title\": \"ForestCast\",\n            \"year\": 2006,\n            \"genre\": \"Drama\",\n            \"comments\": [\n                {\n                    \"id\": 7,\n                    \"comment\": \"comment 1 for movie 2\",\n                    \"movieId\": 2\n                },\n                {\n                    \"id\": 8,\n                    \"comment\": \"comment 2 for movie 2\",\n                    \"movieId\": 2\n                }\n            ],\n            \"movieDetails\": {\n                \"description\": \"ForestCast Description\"\n            }\n        },\n        {\n            \"id\": 3,\n            \"title\": \"Inception\",\n            \"year\": 2009,\n            \"genre\": \"Action\",\n            \"comments\": [\n                {\n                    \"id\": 9,\n                    \"comment\": \"Comment 1 For Movie id 3\",\n                    \"movieId\": 3\n                }\n            ],\n            \"movieDetails\": {\n                \"description\": \"Movie 3 Description Update\"\n            }\n        },\n        {\n            \"id\": 6,\n            \"title\": \"Spider Man\",\n            \"year\": 2012,\n            \"genre\": \"Sci-Fi\",\n            \"comments\": [\n                {\n                    \"id\": 5,\n                    \"comment\": \"comment 1 for movie 6\",\n                    \"movieId\": 6\n                },\n                {\n                    \"id\": 6,\n                    \"comment\": \"comment 2 for movie 6\",\n                    \"movieId\": 6\n                }\n            ],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 7,\n            \"title\": \"Super Man\",\n            \"year\": 2015,\n            \"genre\": \"Action\",\n            \"comments\": [\n                {\n                    \"id\": 10,\n                    \"comment\": \"Comment 1 for movie 7\",\n                    \"movieId\": 7\n                }\n            ],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 9,\n            \"title\": \"The Matrix\",\n            \"year\": 2011,\n            \"genre\": \"Sci-Fi\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 12,\n            \"title\": \"Movie 11\",\n            \"year\": 2013,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 13,\n            \"title\": \"Movie 12\",\n            \"year\": 2004,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 14,\n            \"title\": \"Movie 13\",\n            \"year\": 2012,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 15,\n            \"title\": \"Movie 14\",\n            \"year\": 2003,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 16,\n            \"title\": \"Movie 15\",\n            \"year\": 2013,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 17,\n            \"title\": \"Movie 16\",\n            \"year\": 2010,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 18,\n            \"title\": \"Movie 17\",\n            \"year\": 2014,\n            \"genre\": \"Action\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 19,\n            \"title\": \"Movie 18\",\n            \"year\": 2018,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 20,\n            \"title\": \"Movie 19\",\n            \"year\": 2022,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 21,\n            \"title\": \"Movie 20\",\n            \"year\": 2025,\n            \"genre\": \"Action\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 22,\n            \"title\": \"Movie 21\",\n            \"year\": 2015,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 23,\n            \"title\": \"Movie 22\",\n            \"year\": 2011,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 24,\n            \"title\": \"Movie 23\",\n            \"year\": 2011,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 25,\n            \"title\": \"Movie 24\",\n            \"year\": 2013,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 26,\n            \"title\": \"Movie 25\",\n            \"year\": 2012,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 27,\n            \"title\": \"Movie 26\",\n            \"year\": 2012,\n            \"genre\": \"Drama\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 104,\n            \"title\": \"Titanic 2 real\",\n            \"year\": 2025,\n            \"genre\": \"Sci-Fi\",\n            \"comments\": [],\n            \"movieDetails\": null\n        },\n        {\n            \"id\": 109,\n            \"title\": \"Bad Man\",\n            \"year\": 1999,\n            \"genre\": \"Action\",\n            \"comments\": [],\n            \"movieDetails\": {\n                \"description\": \"  Description fOR Bad Man\"\n            }\n        },\n        {\n            \"id\": 111,\n            \"title\": \"Spider Man\",\n            \"year\": 1999,\n            \"genre\": \"Action\",\n            \"comments\": [],\n            \"movieDetails\": {\n                \"description\": \"  Description fOR Spider Mannnnnn\"\n            }\n        }\n    ]\n}"
+						}
+					]
+				}
+			]
+		}
+	]
+}

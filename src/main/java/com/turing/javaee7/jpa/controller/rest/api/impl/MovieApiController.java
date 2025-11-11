@@ -5,7 +5,11 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.validation.BindingResult;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -33,8 +37,20 @@ public class MovieApiController implements MovieApi {
 	@Autowired
 	ApiUtil apiUtil;
 
+	
+	
 	@Override
 	public ResponseEntity<ApiSuccessResponse<List<MovieDTO>>> getAllMovies() {
+		
+		Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+		String currentPrincipalName = authentication.getName();		
+		log.info("getAllMovies by User : {} ", currentPrincipalName);
+		
+		
+		UserDetails userDetails = (UserDetails) authentication.getPrincipal();
+		System.out.println("User has authorities: " + userDetails.getAuthorities());
+
+		
 		List<MovieDTO> movies = this.movieService.getAllMovies();
 
 		return apiUtil.buildSuccessResponse(HttpStatus.OK, SuccessCode.SUCCESS.toString(), "Get movie byID ", movies);
